@@ -24,6 +24,7 @@ namespace PeliculasAPI.DTOs
         [ModelBinder(BinderType = typeof(PeliculasAPI.Utilidades.TypeBinder))]
         public List<int>? CinesIds { get; set; }
 
+        [ModelBinder(BinderType = typeof(PeliculasAPI.Utilidades.TypeBinder))]
         public List<ActorPeliculaCreacionDTO>? Actores { get; set; }
     }
 }

@@ -21,7 +21,7 @@ namespace PeliculasAPI.Utilidades
                 .ForMember(x => x.Poster, opciones => opciones.Ignore())
                 .ForMember(x => x.PeliculaGeneros, dto => dto.MapFrom(p => p.GenerosIds!.Select(id => new PeliculaGenero { GeneroId = id })))
                 .ForMember(x => x.PeliculaCine, dto => dto.MapFrom(p => p.CinesIds!.Select(id => new PeliculaCine { CineId = id })))
-                .ForMember(x => x.PeliculaActor, dto => dto.MapFrom(p => p.Actores!.Select(a => new PeliculaActor { ActorId = a.Id, Personaje = a.Personaje })));
+                .ForMember(x => x.PeliculaActor, dto => dto.MapFrom(p => p.Actores == null ? new List<PeliculaActor>() : p.Actores.Select(a => new PeliculaActor { ActorId = a.Id, Personaje = a.Personaje })));
 
             CreateMap<Pelicula, PeliculaDTO>();
             CreateMap<Pelicula, PeliculaDetallesDTO>()
